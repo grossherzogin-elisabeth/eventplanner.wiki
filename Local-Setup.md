@@ -1,42 +1,49 @@
 ## Prerequisites
 
-In order to run the application locally, you need `Java 21` and `Node 24` installed. You also need an OIDC provider
-for the login. Check the `.tool-versions` file for the exact required versions.
+To run this application locally, you'll need `Java 21` and `Node 24` installed. For the most precise version numbers, always refer to the `.tool-versions` file in the project root. You'll also need an OpenID Connect (OIDC) provider for user authentication, which we'll cover next.
 
 
-## Setting up authentication provider
 
-This app does not have its own auth management. Instead, we rely on external OIDC providers for the login. 
-For just testing things out this can be an [AWS cognito](https://aws.amazon.com/de/cognito/), which has a very
-generous free tier of 10k users. If you prefer a self-hosted alternative, you can use a local
-[Keycloak](https://www.keycloak.org/). In every case you need the Authorization Code Flow enabled and the 
-`client id` and `client secret` set as environment variables. 
+## Setting up an Authentication Provider
+
+This application relies on external OIDC providers for user authentication and does not manage user accounts internally. You'll need to configure one to enable login.
+
+For quick testing, consider these options:
+*   **AWS Cognito:** A cloud-based service with a generous free tier.
+*   **Keycloak:** A self-hosted alternative if you prefer local control.
+
+Regardless of your choice, ensure the **Authorization Code Flow** is enabled. You will also need to obtain a `client id` and `client secret` from your provider, as these will be used in the backend configuration.
 
 
-## Starting the backend
+### Starting the Backend
 
-Before starting the backend locally, you have to set a few environment variables. The easiest way to do this is 
-to create an `application-secrets.yml`, but you can also set the variables individually. The following environment
-variables are required:
+Before starting the backend, you need to configure a few environment variables. The recommended and easiest way is to
+create a file named `application-secrets.yml` in the `backend` directory. Alternatively, you can set these variables
+directly in your environment.
+
+Here are the required variables:
 
 ```yaml
-OAUTH_ISSUER_URI: <oidc-issuer-uri>
-OAUTH_CLIENT_ID: <oidc-client-id>
-OAUTH_CLIENT_SECRET: <oidc-client-secret>
-EMAIL_WHITELIST: <your-email-address>
-ADMIN_EMAILS: <your-email-address>
+OAUTH_ISSUER_URI: <Your OIDC provider's issuer URI, e.g., https://cognito-idp.eu-central-1.amazonaws.com/eu-central-1_XXXXX>
+OAUTH_CLIENT_ID: <The client ID obtained from your OIDC provider>
+OAUTH_CLIENT_SECRET: <The client secret obtained from your OIDC provider>
+EMAIL_WHITELIST: <A comma-separated whitelist of email addresses that should receive email notifications>
+ADMIN_EMAILS: <A comma-separated list of email addresses with administrative privileges>
 ```
 
-Then use the following commands to start the backend on port 8091 with a SQLite database.
+Once configured, navigate to the backend directory and run the following commands. This will start the backend on port
+8091 using a SQLite database, activating the local and secrets profiles:
+
 ```bash
 cd backend
 ./gradlew bootRun --args='--spring.profiles.active=local,secrets'
 ```
 
+### Starting the Frontend
 
-## Starting the frontend
+To start the frontend, navigate to its directory and run these commands. The frontend will then be accessible on port
+8090:
 
-Run the following commands to start the frontend on port 8090.
 ```bash
 cd frontend
 npm install
