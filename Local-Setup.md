@@ -49,3 +49,23 @@ cd frontend
 npm install
 npm run dev
 ```
+
+
+### Using a custom Host
+
+If you want to test the application on other devices in your local network, you might want to specify a custom host. For example this could be `macbook`, which is configured in your router to point to you development laptop. To do so add the following configuration to your `appliction-secrets.yml` in the backend:
+
+```
+server:
+  host: macbook
+
+frontend:
+  host: macbook
+```
+
+And create a `.env.local` in the frontend containing:
+```env
+VITE_HOST=macbook
+```
+
+Also keep in mind, that you OIDC client needs to be configured to allow your custom host as redirect URI.
